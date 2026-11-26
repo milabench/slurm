@@ -11,6 +11,7 @@
 #       REPO / BRANCH   default git@github.com:milabench/milabench.git / megatron
 #       SELECT          benches to install (default: the 2-node smoke entries; any megatron-glm5-* works, they share the venv)
 #       HF_TOKEN        for gated repos
+#       HTTPPROXY       0 to skip `module load httpproxy` (default 1: lets wandb reach the internet on Alliance clusters)
 #       TORCH_VERSION / CUDA_VERSION   torch + CUDA the venv is built with (default 2.13.0 / 130)
 #       WHEELS_TAG      release of milabench/wheels with the TE / TMS wheels (default torch2.13-cu130)
 #       INSTALL_WHEELS  0 to skip the TE / torch_memory_saver wheel install (default 1)
@@ -36,6 +37,23 @@ INSTALL_WHEELS=${INSTALL_WHEELS:-1}
 export MILABENCH_BASE
 
 select=${SELECT:-megatron-glm5-frozen-smoke-2n,megatron-glm5-frozen-smoke-2n-topo}
+
+# Alliance clusters: `httpproxy` sets http(s)_proxy / ALL_PROXY so that wandb (and anything else that needs egress)
+# gets through from nodes with no direct internet. Skipped where the module does not exist (e.g. mila).
+# Set HTTPPROXY=0 to skip it. `module` is a shell function that may be missing in non-login shells and is not `set -u` safe.
+if [ "${HTTPPROXY:-1}" = 1 ]; then
+    if ! type module >/dev/null 2>&1; then
+        for init in /etc/profile.d/modules.sh /usr/share/lmod/lmod/init/bash /cvmfs/soft.computecanada.ca/custom/profile.d/00-modules.sh; do
+            [ -f "$init" ] && { set +u; . "$init"; set -u; break; }
+        done
+    fi
+    if type module >/dev/null 2>&1; then
+        set +u
+        module load httpproxy 2>/dev/null && echo "[megatron-data] module httpproxy loaded" \
+            || echo "[megatron-data] no httpproxy module here, using the network as is" >&2
+        set -u
+    fi
+fi
 
 mkdir -p "$MILABENCH_BASE" "$(dirname "$WORKDIR")"
 echo "[megatron-data] base=$MILABENCH_BASE branch=$BRANCH select=$select"

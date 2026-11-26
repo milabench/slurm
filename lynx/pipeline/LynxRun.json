@@ -1,0 +1,21 @@
+{
+  "name": "LynxRun",
+  "type": "pipeline",
+  "definition": {
+    "type": "sequential",
+    "name": "Main Sequence",
+    "jobs": [
+      {
+        "type": "job",
+        "script": "lynx_prepare.sh",
+        "profile": "lynx/login/login"
+      },
+      {
+        "type": "job",
+        "script": "lynx_run.sh",
+        "profile": "lynx/b200/8-gpu"
+      }
+    ]
+  },
+  "job_id": null
+}
