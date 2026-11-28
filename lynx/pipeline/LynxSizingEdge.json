@@ -1,0 +1,397 @@
+{
+  "name": "LynxSizingEdge",
+  "type": "pipeline",
+  "definition": {
+    "type": "sequential",
+    "name": "Main Sequence",
+    "jobs": [
+      {
+        "type": "job",
+        "script": "lynx_prepare.sh",
+        "profile": "lynx/login/login",
+        "env": {
+          "CONFIG_PATH": "config/all.yaml",
+          "MILABENCH_ARGS": ""
+        }
+      },
+      {
+        "type": "parallel",
+        "name": "Sizing",
+        "jobs": [
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "bert-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "bert-fp32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "bert-tf32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "bert-tf32-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "convnext_large-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "convnext_large-fp32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "convnext_large-tf32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "convnext_large-tf32-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "dimenet"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "dinov2-giant-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "dinov2-giant-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "lightning"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "lightning-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "llava-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "llm-chat-completion"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "llm-full-mp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "llm-lora-ddp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "llm-lora-mp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "llm-lora-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "pna"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "recursiongfn"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "reformer"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "regnet_y_128gf"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "resnet152-ddp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "resnet50"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "resnet50-noio"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "rlhf-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "rlhf-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "t5"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "txt-to-image-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "vjepa-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "vjepa-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "whisper"
+            }
+          }
+        ]
+      },
+      {
+        "type": "job",
+        "script": "lynx_sizing_merge.sh",
+        "profile": "lynx/login/login",
+        "env": {
+          "SIZING_SEED": "config/scaling/B200-lynx.yaml"
+        }
+      }
+    ]
+  },
+  "job_id": null
+}

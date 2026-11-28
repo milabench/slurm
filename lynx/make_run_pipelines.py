@@ -29,6 +29,12 @@ LONG = {
     "vllm-dense-physics-gpus", "vllm-moe-code-gpus", "rlhf-gpus",
 }
 
+# Not resized: their "batch size" is not what fills the GPU (under 5 GB at the largest size
+# measured) and the sizer's extrapolation breaks them before memory does (LynxResized_232d9365):
+# dqn's batch above its replay buffer (131072), ppo's num_steps leaving 0 updates in
+# total_timesteps, brax at 6M out of JAX compile resources. They run at their default size.
+NOT_MEMORY_BOUND = {"brax", "dqn", "ppo"}
+
 
 # MI355X resized batch sizes missing from the report (from the B200 vs MI355 analysis session).
 # diffusion-nodes is left out on purpose: its MI355X resized run is broken (bs1)
@@ -137,8 +143,13 @@ def main():
     write("LynxDefault", [job(b, {"RUN_PREFIX": "lynx-default"}) for b in everything])
 
     sized = single + multi
+    # CAP_OBSERVED: never a batch size larger than the largest one measured to run. The fit is
+    # linear and extrapolates far past what works (LynxResized_232d9365: bert-fp16 432, pna 26240
+    # out of memory). The edge of OOM comes from LynxSizingEdge (config/sizing_edge.yaml).
+    resized = {"RUN_PREFIX": "lynx-resized", "MILABENCH_SIZER_AUTO": "1",
+               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%", "MILABENCH_SIZER_CAP_OBSERVED": "1"}
     write("LynxResized", [
-        job(b, {"RUN_PREFIX": "lynx-resized", "MILABENCH_SIZER_AUTO": "1", "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%"})
+        job(b, {"RUN_PREFIX": "lynx-resized"} if b in NOT_MEMORY_BOUND else resized)
         for b in sized
     ])
 

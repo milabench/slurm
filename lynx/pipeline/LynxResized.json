@@ -29,6 +29,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-fp16"
             }
           },
@@ -43,6 +44,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-fp32"
             }
           },
@@ -57,6 +59,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-tf32"
             }
           },
@@ -71,6 +74,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-tf32-fp16"
             }
           },
@@ -83,8 +87,6 @@
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
-              "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_ARGS": "--select brax"
             }
           },
@@ -99,6 +101,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-fp16"
             }
           },
@@ -113,6 +116,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-fp32"
             }
           },
@@ -127,6 +131,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-tf32"
             }
           },
@@ -141,6 +146,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-tf32-fp16"
             }
           },
@@ -155,6 +161,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select diffusion-gpus"
             }
           },
@@ -169,6 +176,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select diffusion-single"
             }
           },
@@ -183,6 +191,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select dimenet"
             }
           },
@@ -197,6 +206,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select dinov2-giant-gpus"
             }
           },
@@ -211,6 +221,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select dinov2-giant-single"
             }
           },
@@ -223,8 +234,6 @@
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
-              "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_ARGS": "--select dqn"
             }
           },
@@ -239,6 +248,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select lightning"
             }
           },
@@ -253,6 +263,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select lightning-gpus"
             }
           },
@@ -267,6 +278,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llava-single"
             }
           },
@@ -281,6 +293,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-chat-completion"
             }
           },
@@ -295,6 +308,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-full-mp-gpus"
             }
           },
@@ -309,6 +323,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-ddp-gpus"
             }
           },
@@ -323,6 +338,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-mp-gpus"
             }
           },
@@ -337,6 +353,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-single"
             }
           },
@@ -351,6 +368,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select pna"
             }
           },
@@ -363,8 +381,6 @@
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
-              "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_ARGS": "--select ppo"
             }
           },
@@ -379,6 +395,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select recursiongfn"
             }
           },
@@ -393,6 +410,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select reformer"
             }
           },
@@ -407,6 +425,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select regnet_y_128gf"
             }
           },
@@ -421,6 +440,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select resnet152-ddp-gpus"
             }
           },
@@ -435,6 +455,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select resnet50"
             }
           },
@@ -449,6 +470,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select resnet50-noio"
             }
           },
@@ -463,6 +485,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select rlhf-gpus"
             }
           },
@@ -477,6 +500,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select rlhf-single"
             }
           },
@@ -491,6 +515,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select t5"
             }
           },
@@ -505,6 +530,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select torchatari"
             }
           },
@@ -519,6 +545,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select txt-to-image-single"
             }
           },
@@ -533,6 +560,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vjepa-gpus"
             }
           },
@@ -547,6 +575,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vjepa-single"
             }
           },
@@ -561,6 +590,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vllm-dense-physics-gpus"
             }
           },
@@ -575,6 +605,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vllm-moe-code-gpus"
             }
           },
@@ -589,6 +620,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select whisper"
             }
           },
@@ -603,6 +635,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select whisper-transcribe-single"
             }
           },
@@ -617,6 +650,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select diffusion-nodes"
             }
           },
@@ -631,6 +665,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-full-mp-nodes"
             }
           },
@@ -645,6 +680,7 @@
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-ddp-nodes"
             }
           }
