@@ -150,8 +150,9 @@ def main():
     # CAP_OBSERVED: never a batch size larger than the largest one measured to run. The fit is
     # linear and extrapolates far past what works (LynxResized_232d9365: bert-fp16 432, pna 26240
     # out of memory). The edge of OOM comes from LynxSizingEdge (config/sizing_edge.yaml).
-    resized = {"RUN_PREFIX": "lynx-resized", "MILABENCH_SIZER_AUTO": "1",
-               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%", "MILABENCH_SIZER_CAP_OBSERVED": "1"}
+    # No overhead override: the measurements are lynx's own (LynxSizing + LynxSizingEdge), the cap
+    # keeps the size at the largest one measured to run, i.e. the edge of OOM.
+    resized = {"RUN_PREFIX": "lynx-resized", "MILABENCH_SIZER_AUTO": "1", "MILABENCH_SIZER_CAP_OBSERVED": "1"}
     write("LynxResized", [
         job(b, {"RUN_PREFIX": "lynx-resized"} if b in NOT_MEMORY_BOUND else resized)
         for b in sized

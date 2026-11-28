@@ -28,7 +28,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-fp16"
             }
@@ -43,7 +42,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-fp32"
             }
@@ -58,7 +56,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-tf32"
             }
@@ -73,7 +70,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select bert-tf32-fp16"
             }
@@ -100,7 +96,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-fp16"
             }
@@ -115,7 +110,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-fp32"
             }
@@ -130,7 +124,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-tf32"
             }
@@ -145,7 +138,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select convnext_large-tf32-fp16"
             }
@@ -160,7 +152,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select diffusion-gpus"
             }
@@ -175,7 +166,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select diffusion-single"
             }
@@ -190,7 +180,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select dimenet"
             }
@@ -205,7 +194,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select dinov2-giant-gpus"
             }
@@ -220,7 +208,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select dinov2-giant-single"
             }
@@ -247,7 +234,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select lightning"
             }
@@ -262,7 +248,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select lightning-gpus"
             }
@@ -277,7 +262,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llava-single"
             }
@@ -292,7 +276,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-chat-completion"
             }
@@ -307,7 +290,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-full-mp-gpus"
             }
@@ -322,7 +304,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-ddp-gpus"
             }
@@ -337,7 +318,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-mp-gpus"
             }
@@ -352,7 +332,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-single"
             }
@@ -367,7 +346,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select pna"
             }
@@ -394,7 +372,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select recursiongfn"
             }
@@ -409,7 +386,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select reformer"
             }
@@ -424,7 +400,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select regnet_y_128gf"
             }
@@ -439,7 +414,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select resnet152-ddp-gpus"
             }
@@ -454,7 +428,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select resnet50"
             }
@@ -469,7 +442,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select resnet50-noio"
             }
@@ -484,7 +456,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select rlhf-gpus"
             }
@@ -499,7 +470,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select rlhf-single"
             }
@@ -514,7 +484,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select t5"
             }
@@ -529,7 +498,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select torchatari"
@@ -545,7 +513,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select txt-to-image-single"
             }
@@ -560,7 +527,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vjepa-gpus"
             }
@@ -575,7 +541,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vjepa-single"
             }
@@ -590,7 +555,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vllm-dense-physics-gpus"
             }
@@ -605,7 +569,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select vllm-moe-code-gpus"
             }
@@ -620,7 +583,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select whisper"
             }
@@ -635,7 +597,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select whisper-transcribe-single"
@@ -651,7 +612,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select diffusion-nodes"
             }
@@ -666,7 +626,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-full-mp-nodes"
             }
@@ -681,7 +640,6 @@
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
-              "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
               "MILABENCH_ARGS": "--select llm-lora-ddp-nodes"
             }
