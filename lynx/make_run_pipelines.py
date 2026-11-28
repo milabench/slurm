@@ -35,6 +35,9 @@ LONG = {
 # total_timesteps, brax at 6M out of JAX compile resources. They run at their default size.
 NOT_MEMORY_BOUND = {"brax", "dqn", "ppo"}
 
+# need the system libraries unpacked in $SCRATCH/syslibs (see LYNX_SYSLIBS in lynx_run.sh)
+SYSLIBS = {"torchatari", "whisper-transcribe-single"}
+
 
 # MI355X resized batch sizes missing from the report (from the B200 vs MI355 analysis session).
 # diffusion-nodes is left out on purpose: its MI355X resized run is broken (bs1)
@@ -117,8 +120,9 @@ def main():
     def job(bench, env):
         nodes = bench in multi
         profile = f"lynx/b200/{2 if nodes else 1}x8xB200" + ("-24h" if bench in LONG else "")
+        extra = {"LYNX_SYSLIBS": "1"} if bench in SYSLIBS else {}
         return {"type": "job", "script": "lynx_run.sh", "profile": profile,
-                "env": {**common, **env, "MILABENCH_ARGS": f"--select {bench}"}}
+                "env": {**common, **env, **extra, "MILABENCH_ARGS": f"--select {bench}"}}
 
     def write(name, jobs):
         pipeline = {

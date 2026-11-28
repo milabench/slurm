@@ -531,6 +531,7 @@
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select torchatari"
             }
           },
@@ -636,6 +637,7 @@
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_OVERHEAD_OVERRIDE": "10%",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select whisper-transcribe-single"
             }
           },

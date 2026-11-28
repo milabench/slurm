@@ -130,6 +130,20 @@ export NCCL_IB_PKEY=${NCCL_IB_PKEY-1}
 export NCCL_IB_HCA=${NCCL_IB_HCA-=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_8,mlx5_9,mlx5_12,mlx5_13}
 # Say which transport failed instead of only "corrupted comm object"
 export NCCL_DEBUG=${NCCL_DEBUG-WARN}
+# System libraries the lynx nodes do not have, unpacked (dpkg-deb -x, no root) from the Ubuntu 24.04
+# packages of the cluster mirror into $SCRATCH/syslibs/root: libOpenGL.so.0 (libopengl0, libglvnd0)
+# for torchatari (envpool imports gfootball) and the FFmpeg 6 libraries (libav*58-60 and the
+# dependencies missing on the login node) for torchcodec in whisper-transcribe-single.
+# Opt-in (LYNX_SYSLIBS=1, set by make_run_pipelines.py for those benchmarks): the other ones keep
+# the node's libraries only.
+SYSLIBS="$SCRATCH/syslibs/root/usr/lib/x86_64-linux-gnu"
+if [ "${LYNX_SYSLIBS-0}" = 1 ]; then
+    if [ -d "$SYSLIBS" ]; then
+        export LD_LIBRARY_PATH="$SYSLIBS:$SYSLIBS/lapack:$SYSLIBS/pulseaudio${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    else
+        echo "warning: LYNX_SYSLIBS=1 but $SYSLIBS is missing" >&2
+    fi
+fi
 # Report: drop the benchmarks that did not run (--select subset) instead of listing them as empty rows
 export MILABENCH_REPORT_LEAN=1
 

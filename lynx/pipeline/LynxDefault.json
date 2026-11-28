@@ -507,6 +507,7 @@
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-default",
+              "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select torchatari"
             }
           },
@@ -591,6 +592,7 @@
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
               "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
               "RUN_PREFIX": "lynx-default",
+              "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select whisper-transcribe-single"
             }
           },
