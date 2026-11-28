@@ -1,0 +1,32 @@
+{
+  "name": "LynxSmoke2Nodes",
+  "type": "pipeline",
+  "definition": {
+    "type": "sequential",
+    "name": "Main Sequence",
+    "jobs": [
+      {
+        "type": "job",
+        "script": "lynx_prepare.sh",
+        "profile": "lynx/login/login",
+        "env": {
+          "CONFIG_PATH": "config/diagnostic/diagnostic.yaml",
+          "MILABENCH_ARGS": "--select fp8,fp16,bf16,tf32,fp32,gpu-hbm,net-host,net-p2p,net-coll,net-latency,torchsrun,net-inter,net-coll-nodes,net-latency-nodes,net-net",
+          "CHERRYBIN_CHECKOUT": "0"
+        }
+      },
+      {
+        "type": "job",
+        "script": "lynx_run.sh",
+        "profile": "lynx/b200/2x8xB200",
+        "env": {
+          "CONFIG_PATH": "config/diagnostic/diagnostic.yaml",
+          "MILABENCH_ARGS": "--select fp8,fp16,bf16,tf32,fp32,gpu-hbm,net-host,net-p2p,net-coll,net-latency,torchsrun,net-inter,net-coll-nodes,net-latency-nodes,net-net",
+          "CHERRYBIN_CHECKOUT": "0",
+          "RUN_PREFIX": "lynx-smoke"
+        }
+      }
+    ]
+  },
+  "job_id": null
+}

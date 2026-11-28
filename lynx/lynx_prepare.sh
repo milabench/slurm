@@ -14,7 +14,8 @@
 #     --select, a new commit all reuse the same venv
 #   - a new commit moves the checkouts, `milabench install` only runs when the dependencies
 #     changed (requirements / toml of the benches, .pin/, config/, pyproject.toml) or the
-#     selection is not covered by the last install (MILABENCH_ARGS, the full suite covers all)
+#     selection (CONFIG_PATH + MILABENCH_ARGS) was never installed in it (a whole config covers
+#     its --select subsets)
 #     and then it is incremental, in the same venv (uv only installs what changed)
 #   - a failed install keeps the previous venv if it was complete (MILABENCH_STRICT_INSTALL=1 to
 #     fail instead)
@@ -28,7 +29,10 @@
 # The login node is shared with everybody (120 cores): builds are limited to MAX_JOBS.
 #
 # KEEP IN SYNC with lynx_run.sh
-export MILABENCH_BRANCH=amd_mi355
+#
+# The settings below can be set by the pipeline ("env" of the job, see lynx/pipeline/LynxSmoke.json):
+# the same script installs the full suite or the smoke tests.
+export MILABENCH_BRANCH=${MILABENCH_BRANCH-amd_mi355_clean}
 export PYTHON_VERSION=3.12
 export MILABENCH_GPU_ARCH=cuda
 export MILABENCH_REPO=https://github.com/milabench/milabench.git
@@ -38,19 +42,21 @@ export CHERRYBIN_BRANCH=main
 export CUDA_VERSION="132"
 export PYTORCH_VERSION="2.15.0"
 # the full benchmark suite (relative to the milabench checkout)
-export CONFIG_PATH=config/all.yaml
+export CONFIG_PATH=${CONFIG_PATH-config/all.yaml}
 # extra milabench arguments, e.g. --select <bench>,<bench> for a subset
-export MILABENCH_ARGS=""
+export MILABENCH_ARGS=${MILABENCH_ARGS-""}
 # 1: do not run `milabench install` (the venv was installed by hand); the venv check and the
 # fix-ups still run.
-export MILABENCH_SKIP_INSTALL=
+export MILABENCH_SKIP_INSTALL=${MILABENCH_SKIP_INSTALL-}
 # 1: a failed install fails the step, even if the previous venv is complete
-export MILABENCH_STRICT_INSTALL=
+export MILABENCH_STRICT_INSTALL=${MILABENCH_STRICT_INSTALL-}
 # 1: prepare the benches missing from the cherrybin archive (or whose prepare changed) here and add
 # them to the archive. Off by default: the archive was copied from trillium WITHOUT its
 # fingerprints (<archive>.fingerprints.json), every bench would look stale and the whole suite
 # would be downloaded again. Copy the fingerprints over first.
-export CHERRYBIN_UPDATE=
+export CHERRYBIN_UPDATE=${CHERRYBIN_UPDATE-}
+# 0: the benches need no data (smoke tests), the cherrybin archive is not checked
+export CHERRYBIN_CHECKOUT=${CHERRYBIN_CHECKOUT-1}
 # ---
 
 export HF_TOKEN="{{ secrets.HF_TOKEN }}"
@@ -182,7 +188,7 @@ check_archive() {
 # same fingerprint does not run `milabench install` again.
 deps_fingerprint() {
     {
-        echo "config=$CONFIG_PATH cuda_archs=$TORCH_CUDA_ARCH_LIST"
+        echo "cuda_archs=$TORCH_CUDA_ARCH_LIST"
         # config/scaling/ (batch sizes) does not change what is installed, nor the pins of
         # the other platforms
         git -C $MILABENCH_SOURCE ls-files -s | awk -v pin="constraints.cuda$CUDA_VERSION.torch${PYTORCH_VERSION//./}" '
@@ -205,8 +211,14 @@ venv_ok() {
 PREV_MILABENCH_SHA=$(prepared_value milabench)
 PREV_CHERRYBIN_SHA=$(prepared_value cherrybin)
 PREV_DEPS=$(prepared_value deps)
-# MILABENCH_ARGS of the last install ("" = the whole $CONFIG_PATH suite)
-PREV_ARGS=$(prepared_value args)
+# Selections installed with these dependencies, one "installed=<config>|<args>" line each.
+# The venv is shared by every suite (full suite, smoke tests, --select subsets): a selection
+# already installed is not installed again, a config installed whole covers its subsets.
+PREV_INSTALLED=$(sed -n "s/^installed=//p" $MILABENCH_WORDIR/.prepared 2>/dev/null || true)
+SELECTION="$CONFIG_PATH|$MILABENCH_ARGS"
+selection_covered() {
+    printf '%s\n' "$PREV_INSTALLED" | grep -qxF -e "$SELECTION" -e "$CONFIG_PATH|"
+}
 # a venv complete before: kept when the install fails
 PREV_COMPLETE=
 [ -n "$PREV_DEPS" ] && venv_ok && PREV_COMPLETE=1
@@ -283,24 +295,26 @@ run_install() {
 }
 
 INSTALL_STATE=reused
-INSTALLED_ARGS="$MILABENCH_ARGS"
+INSTALLED="$PREV_INSTALLED"
 if [ -n "$MILABENCH_SKIP_INSTALL" ]; then
     echo "MILABENCH_SKIP_INSTALL set: milabench install skipped, using the venv as it is"
     INSTALL_STATE=skipped
-elif [ "$DEPS" = "$PREV_DEPS" ] && [ -n "$PREV_COMPLETE" ] && [ -z "$MILABENCH_FORCE_PREPARE" ] \
-    && { [ -z "$PREV_ARGS" ] || [ "$PREV_ARGS" = "$MILABENCH_ARGS" ]; }; then
-    # the previous install covers this selection (whole suite or the same one)
-    echo "dependencies unchanged since $PREV_MILABENCH_SHA, milabench install skipped"
-    INSTALLED_ARGS="$PREV_ARGS"
+elif [ "$DEPS" = "$PREV_DEPS" ] && [ -n "$PREV_COMPLETE" ] && [ -z "$MILABENCH_FORCE_PREPARE" ] && selection_covered; then
+    echo "dependencies unchanged since $PREV_MILABENCH_SHA and $SELECTION installed, milabench install skipped"
 else
     # .prepared is rewritten at the end: an interrupted install is retried by the next prepare
     if run_install; then
         INSTALL_STATE=installed
+        # same dependencies: the other selections are still installed
+        if [ "$DEPS" = "$PREV_DEPS" ]; then
+            INSTALLED=$(printf '%s\n%s\n' "$PREV_INSTALLED" "$SELECTION" | grep -v '^$' | sort -u)
+        else
+            INSTALLED="$SELECTION"
+        fi
     elif [ -n "$PREV_COMPLETE" ] && [ -z "$MILABENCH_STRICT_INSTALL" ] && venv_ok; then
         echo "WARNING: install failed, keeping the previous venv (dependencies of $PREV_MILABENCH_SHA)." >&2
         echo "WARNING: the benches whose dependencies changed may fail. MILABENCH_STRICT_INSTALL=1 to fail instead." >&2
         INSTALL_STATE=failed-kept-previous
-        INSTALLED_ARGS="$PREV_ARGS"
         # the next prepare tries the install again
         DEPS="$PREV_DEPS-retry"
     else
@@ -317,7 +331,9 @@ post_install
 
 # No `milabench prepare` here: the run step checks the datasets / weights out of the cherrybin
 # archive onto each compute node (cherrybin is installed in the venv above)
-check_archive
+if [ "$CHERRYBIN_CHECKOUT" != 0 ]; then
+    check_archive
+fi
 
 if [ -n "$CHERRYBIN_UPDATE" ]; then
     # Prepared here (internet), written to the archive one at a time and deleted (--clean)
@@ -331,7 +347,7 @@ fi
     echo "milabench=$MILABENCH_SHA"
     echo "cherrybin=$CHERRYBIN_SHA"
     echo "deps=$DEPS"
-    echo "args=$INSTALLED_ARGS"
+    printf '%s\n' "$INSTALLED" | grep -v '^$' | sed 's/^/installed=/'
     echo "install=$INSTALL_STATE"
     echo "pipeline=$JR_PIPELINE_ID"
     echo "prepare_job=$JR_JOB_ID"

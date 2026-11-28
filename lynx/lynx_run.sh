@@ -12,17 +12,27 @@
 # its results to its own run folder.
 #
 # KEEP IN SYNC with lynx_prepare.sh
-export MILABENCH_BRANCH=amd_mi355
+#
+# The settings below can be set by the pipeline ("env" of the job, see lynx/pipeline/LynxSmoke.json).
+export MILABENCH_BRANCH=${MILABENCH_BRANCH-amd_mi355_clean}
 export PYTHON_VERSION=3.12
 export MILABENCH_GPU_ARCH=cuda
 export MILABENCH_REPO=https://github.com/milabench/milabench.git
 export CUDA_VERSION="132"
 export PYTORCH_VERSION="2.15.0"
 # the full benchmark suite (relative to the milabench checkout)
-export CONFIG_PATH=config/all.yaml
+export CONFIG_PATH=${CONFIG_PATH-config/all.yaml}
 # extra milabench arguments, e.g. --select <bench>,<bench> for a subset
 # (only a subset of the prepared suite: the prepare step's MILABENCH_ARGS is part of the env key)
-export MILABENCH_ARGS=""
+export MILABENCH_ARGS=${MILABENCH_ARGS-""}
+# 0: the benches need no data (smoke tests), nothing is checked out of the cherrybin archive
+export CHERRYBIN_CHECKOUT=${CHERRYBIN_CHECKOUT-1}
+# run name: <RUN_PREFIX>.<slurm job id>
+export RUN_PREFIX=${RUN_PREFIX-lynx}
+# measurements the auto batch sizer uses (relative to the milabench checkout). Lynx results are not
+# mixed with Trillium's: lynx has its own file (config/scaling/B200.yaml is Trillium's).
+# "" = milabench's default, config/scaling/<GPU>.yaml
+export SCALING_CONFIG=${SCALING_CONFIG-config/scaling/B200-lynx.yaml}
 # ---
 
 export HF_TOKEN="{{ secrets.HF_TOKEN }}"
@@ -75,6 +85,13 @@ export XDG_CACHE_HOME="$JOB_CACHE/cache"
 export TRITON_CACHE_DIR="$JOB_CACHE/triton"
 export TORCHINDUCTOR_CACHE_DIR="$JOB_CACHE/inductor"
 export MILABENCH_SIZER_SAVE="$JOB_CACHE/scaling.yaml"
+if [ -n "$SCALING_CONFIG" ]; then
+    if [ -n "$MILABENCH_SIZER_AUTO" ] && [ -z "$MILABENCH_SIZER_BATCH_SIZE" ] && [ ! -f "$MILABENCH_SOURCE/$SCALING_CONFIG" ]; then
+        echo "error: $SCALING_CONFIG is not in the milabench checkout, the auto sizer would have no measurement" >&2
+        exit 1
+    fi
+    export MILABENCH_SIZER_CONFIG="$MILABENCH_SOURCE/$SCALING_CONFIG"
+fi
 
 # Node local disk (b200: 14T, rtx: 3.5T). Slurm's TmpFS is /var/opt/slurm/localstorage,
 # use $SLURM_TMPDIR if the cluster sets it.
@@ -104,6 +121,15 @@ unset ALL_PROXY all_proxy HTTPS_PROXY https_proxy HTTP_PROXY http_proxy
 # length: ~1.6 s each. Put it last: flash / memory efficient attention are used, cuDNN only for
 # inputs they do not support.
 export TORCH_CUDNN_SDPA_DEPRIORITIZED=1
+# Lynx InfiniBand: the Mila nodes are in partition key 0x8001. Without it the first inter-node
+# transfer fails (IBV_WC_RETRY_EXC_ERR, then "corrupted comm object detected").
+# NCCL takes the INDEX of the key in the HCA table (NCCL_IB_PKEY), not its value: on the 8 GPU
+# rails (mlx5_0-3, 8, 9, 12, 13) index 0 is the default 0x7fff and index 1 is 0x8001. mlx5_4-7 do
+# not have 0x8001: the HCA list is exact ("=", mlx5_1 would also match mlx5_10-13).
+export NCCL_IB_PKEY=${NCCL_IB_PKEY-1}
+export NCCL_IB_HCA=${NCCL_IB_HCA-=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_8,mlx5_9,mlx5_12,mlx5_13}
+# Say which transport failed instead of only "corrupted comm object"
+export NCCL_DEBUG=${NCCL_DEBUG-WARN}
 # Report: drop the benchmarks that did not run (--select subset) instead of listing them as empty rows
 export MILABENCH_REPORT_LEAN=1
 
@@ -123,13 +149,15 @@ LOCAL_DIR="$LOCAL_ROOT/milabench"
 export MILABENCH_DIRS_DATA="$LOCAL_DIR/data"
 export MILABENCH_DIRS_CACHE="$LOCAL_DIR/cache"
 set -o pipefail
-srun --overlap --nodes=$SLURM_JOB_NUM_NODES --ntasks-per-node=1 \
-    milabench cherrybin prepare --config $MILABENCH_CONFIG --system $JOB_CACHE/system.yaml \
-        --shared $CHERRYBIN_DB --cache $LOCAL_DIR/blobs $MILABENCH_ARGS 2>&1 | tee $JOB_CACHE/cherrybin_prepare.log \
-    || echo "cherrybin checkout incomplete: the benchmarks missing from the archive will fail"
-du -sh $LOCAL_DIR || true
+if [ "$CHERRYBIN_CHECKOUT" != 0 ]; then
+    srun --overlap --nodes=$SLURM_JOB_NUM_NODES --ntasks-per-node=1 \
+        milabench cherrybin prepare --config $MILABENCH_CONFIG --system $JOB_CACHE/system.yaml \
+            --shared $CHERRYBIN_DB --cache $LOCAL_DIR/blobs $MILABENCH_ARGS 2>&1 | tee $JOB_CACHE/cherrybin_prepare.log \
+        || echo "cherrybin checkout incomplete: the benchmarks missing from the archive will fail"
+    du -sh $LOCAL_DIR || true
+fi
 
-RUN_NAME="lynx.$SLURM_JOB_ID"
+RUN_NAME="$RUN_PREFIX.$SLURM_JOB_ID"
 RC=0
 milabench run --config $MILABENCH_CONFIG --system $JOB_CACHE/system.yaml --run-name $RUN_NAME $MILABENCH_ARGS || RC=$?
 

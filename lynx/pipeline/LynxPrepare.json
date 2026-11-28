@@ -1,0 +1,13 @@
+{
+  "name": "LynxPrepare",
+  "type": "pipeline",
+  "definition": {
+    "type": "sequential",
+    "name": "Main Sequence",
+    "jobs": [
+      {"type": "job", "script": "lynx_prepare.sh", "profile": "lynx/login/login",
+       "env": {"CONFIG_PATH": "config/all.yaml", "MILABENCH_ARGS": ""}}
+    ]
+  },
+  "job_id": null
+}

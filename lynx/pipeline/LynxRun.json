@@ -13,7 +13,7 @@
       {
         "type": "job",
         "script": "lynx_run.sh",
-        "profile": "lynx/b200/8-gpu"
+        "profile": "lynx/b200/1x8xB200"
       }
     ]
   },
