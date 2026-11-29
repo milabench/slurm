@@ -1,0 +1,82 @@
+{
+  "name": "LynxSizingEdgeSlow",
+  "type": "pipeline",
+  "definition": {
+    "type": "sequential",
+    "name": "Main Sequence",
+    "jobs": [
+      {
+        "type": "job",
+        "script": "lynx_prepare.sh",
+        "profile": "lynx/login/login",
+        "env": {
+          "CONFIG_PATH": "config/all.yaml",
+          "MILABENCH_ARGS": ""
+        }
+      },
+      {
+        "type": "parallel",
+        "name": "Sizing",
+        "jobs": [
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "recursiongfn",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "vjepa-gpus",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "resnet152-ddp-gpus",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_sizing.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "SIZING_CONFIG": "config/sizing_edge.yaml",
+              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "BENCH": "txt-to-image-single",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600"
+            }
+          }
+        ]
+      },
+      {
+        "type": "job",
+        "script": "lynx_sizing_merge.sh",
+        "profile": "lynx/login/login",
+        "env": {
+          "SIZING_SEED": "config/scaling/B200-lynx.yaml"
+        }
+      }
+    ]
+  },
+  "job_id": null
+}
