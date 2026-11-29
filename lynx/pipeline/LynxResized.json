@@ -368,7 +368,7 @@
             "profile": "lynx/b200/1x8xB200",
             "env": {
               "CONFIG_PATH": "config/all.yaml",
-              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "MILABENCH_EXECUTOR_TIMEOUT": "7200",
               "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",

@@ -1,0 +1,694 @@
+{
+  "name": "LynxOptimized",
+  "type": "pipeline",
+  "definition": {
+    "type": "sequential",
+    "name": "Main Sequence",
+    "jobs": [
+      {
+        "type": "job",
+        "script": "lynx_prepare.sh",
+        "profile": "lynx/login/login",
+        "env": {
+          "CONFIG_PATH": "config/all.yaml",
+          "MILABENCH_ARGS": ""
+        }
+      },
+      {
+        "type": "parallel",
+        "name": "Runs",
+        "jobs": [
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select bert-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select bert-fp32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select bert-tf32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select bert-tf32-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_ARGS": "--select brax"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select convnext_large-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select convnext_large-fp32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select convnext_large-tf32"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select convnext_large-tf32-fp16"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select diffusion-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select diffusion-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select dimenet"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select dinov2-giant-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select dinov2-giant-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_ARGS": "--select dqn"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select lightning"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select lightning-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llava-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-chat-completion"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-full-mp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-lora-ddp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-lora-mp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-lora-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select pna"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_ARGS": "--select ppo"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "7200",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select recursiongfn"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select reformer"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select regnet_y_128gf"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select resnet152-ddp-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select resnet50"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select resnet50-noio"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select rlhf-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select rlhf-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select t5"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "LYNX_SYSLIBS": "1",
+              "MILABENCH_ARGS": "--select torchatari"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select txt-to-image-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select vjepa-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select vjepa-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select vllm-dense-physics-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select vllm-moe-code-gpus"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select whisper"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/1x8xB200",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "LYNX_SYSLIBS": "1",
+              "MILABENCH_ARGS": "--select whisper-transcribe-single"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/2x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select diffusion-nodes"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/2x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-full-mp-nodes"
+            }
+          },
+          {
+            "type": "job",
+            "script": "lynx_run.sh",
+            "profile": "lynx/b200/2x8xB200-24h",
+            "env": {
+              "CONFIG_PATH": "config/all.yaml",
+              "MILABENCH_EXECUTOR_TIMEOUT": "3600",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
+              "RUN_PREFIX": "lynx-optimized",
+              "MILABENCH_SIZER_AUTO": "1",
+              "MILABENCH_SIZER_CAP_OBSERVED": "1",
+              "MILABENCH_SIZER_OPTIMIZED": "1",
+              "MILABENCH_ARGS": "--select llm-lora-ddp-nodes"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "job_id": null
+}

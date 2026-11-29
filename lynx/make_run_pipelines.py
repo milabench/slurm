@@ -4,6 +4,7 @@
     LynxDefault   default batch sizes                                       RUN_PREFIX lynx-default
     LynxResized   auto batch size from config/scaling/B200.yaml            RUN_PREFIX lynx-resized
                   (the LynxSizing merge, committed to milabench first)
+    LynxOptimized the fastest recorded batch size (sizer.optimized)          RUN_PREFIX lynx-optimized
     LynxMI355bs   the batch size of the MI355X resized run (B200 vs MI355  RUN_PREFIX lynx-mi355bs
                   report), for an apples-to-apples point
 
@@ -34,6 +35,10 @@ LONG = {
 # dqn's batch above its replay buffer (131072), ppo's num_steps leaving 0 updates in
 # total_timesteps, brax at 6M out of JAX compile resources. They run at their default size.
 NOT_MEMORY_BOUND = {"brax", "dqn", "ppo"}
+
+# slower than the default executor timeout (3600 s) at their resized batch size: recursiongfn at
+# ~50 s/iteration takes about an hour to log its 60 rates (LynxResizedSlow_e7d9c7a7)
+TIMEOUT = {"recursiongfn": "7200"}
 
 # need the system libraries unpacked in $SCRATCH/syslibs (see LYNX_SYSLIBS in lynx_run.sh)
 SYSLIBS = {"torchatari", "whisper-transcribe-single"}
@@ -121,6 +126,8 @@ def main():
         nodes = bench in multi
         profile = f"lynx/b200/{2 if nodes else 1}x8xB200" + ("-24h" if bench in LONG else "")
         extra = {"LYNX_SYSLIBS": "1"} if bench in SYSLIBS else {}
+        if bench in TIMEOUT and env.get("MILABENCH_SIZER_AUTO"):
+            extra["MILABENCH_EXECUTOR_TIMEOUT"] = TIMEOUT[bench]
         return {"type": "job", "script": "lynx_run.sh", "profile": profile,
                 "env": {**common, **env, **extra, "MILABENCH_ARGS": f"--select {bench}"}}
 
@@ -155,6 +162,15 @@ def main():
     resized = {"RUN_PREFIX": "lynx-resized", "MILABENCH_SIZER_AUTO": "1", "MILABENCH_SIZER_CAP_OBSERVED": "1"}
     write("LynxResized", [
         job(b, {"RUN_PREFIX": "lynx-resized"} if b in NOT_MEMORY_BOUND else resized)
+        for b in sized
+    ])
+
+    # The fastest recorded batch size (sizer.optimized): the batch size of the observation with the
+    # best perf that fits, below the OOM bound; auto sizing (the edge) when there is no perf (the
+    # -nodes entries have none)
+    optimized = {**resized, "RUN_PREFIX": "lynx-optimized", "MILABENCH_SIZER_OPTIMIZED": "1"}
+    write("LynxOptimized", [
+        job(b, {"RUN_PREFIX": "lynx-optimized"} if b in NOT_MEMORY_BOUND else optimized)
         for b in sized
     ])
 
