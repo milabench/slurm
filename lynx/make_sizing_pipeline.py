@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--config", default="config/all.yaml")
     parser.add_argument("--sizing", default="config/sizing.yaml")
     parser.add_argument("--seed", default="", help="measurements to start from (relative to the milabench checkout); "
-                        "default none: lynx measurements are not mixed with Trillium's config/scaling/B200.yaml")
+                        "default none (from scratch); config/scaling/B200.yaml to start from every B200 measurement")
     parser.add_argument("--profile", default="lynx/b200/1x8xB200-24h")
     parser.add_argument("--profile-nodes", default="lynx/b200/2x8xB200-24h")
     parser.add_argument("--name", default="LynxSizing")

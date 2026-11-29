@@ -25,7 +25,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -39,7 +39,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -53,7 +53,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -67,7 +67,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -81,7 +81,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_ARGS": "--select brax"
             }
@@ -93,7 +93,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -107,7 +107,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -121,7 +121,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -135,7 +135,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -149,7 +149,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -163,7 +163,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -177,7 +177,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -191,7 +191,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -205,7 +205,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -219,7 +219,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_ARGS": "--select dqn"
             }
@@ -231,7 +231,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -245,7 +245,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -259,7 +259,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -273,7 +273,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -287,7 +287,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -301,7 +301,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -315,7 +315,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -329,7 +329,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -343,7 +343,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -357,7 +357,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_ARGS": "--select ppo"
             }
@@ -369,7 +369,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -383,7 +383,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -397,7 +397,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -411,7 +411,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -425,7 +425,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -439,7 +439,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -453,7 +453,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -467,7 +467,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -481,7 +481,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -495,7 +495,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -510,7 +510,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -524,7 +524,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -538,7 +538,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -552,7 +552,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -566,7 +566,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -580,7 +580,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -594,7 +594,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -609,7 +609,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -623,7 +623,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",
@@ -637,7 +637,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-resized",
               "MILABENCH_SIZER_AUTO": "1",
               "MILABENCH_SIZER_CAP_OBSERVED": "1",

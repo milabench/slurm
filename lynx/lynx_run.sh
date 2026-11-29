@@ -29,10 +29,10 @@ export MILABENCH_ARGS=${MILABENCH_ARGS-""}
 export CHERRYBIN_CHECKOUT=${CHERRYBIN_CHECKOUT-1}
 # run name: <RUN_PREFIX>.<slurm job id>
 export RUN_PREFIX=${RUN_PREFIX-lynx}
-# measurements the auto batch sizer uses (relative to the milabench checkout). Lynx results are not
-# mixed with Trillium's: lynx has its own file (config/scaling/B200.yaml is Trillium's).
-# "" = milabench's default, config/scaling/<GPU>.yaml
-export SCALING_CONFIG=${SCALING_CONFIG-config/scaling/B200-lynx.yaml}
+# measurements the auto batch sizer uses (relative to the milabench checkout): config/scaling/B200.yaml,
+# the measurements of every B200 cluster (memory per batch size does not depend on the cluster; the
+# perf results stay split per cluster, by run name). "" = milabench's default, config/scaling/<GPU>.yaml
+export SCALING_CONFIG=${SCALING_CONFIG-config/scaling/B200.yaml}
 # ---
 
 export HF_TOKEN="{{ secrets.HF_TOKEN }}"

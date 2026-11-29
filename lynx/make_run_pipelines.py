@@ -2,13 +2,13 @@
 """Generate the lynx run pipelines: a complete B200 column for lynx, one job per benchmark
 
     LynxDefault   default batch sizes                                       RUN_PREFIX lynx-default
-    LynxResized   auto batch size from config/scaling/B200-lynx.yaml       RUN_PREFIX lynx-resized
+    LynxResized   auto batch size from config/scaling/B200.yaml            RUN_PREFIX lynx-resized
                   (the LynxSizing merge, committed to milabench first)
     LynxMI355bs   the batch size of the MI355X resized run (B200 vs MI355  RUN_PREFIX lynx-mi355bs
                   report), for an apples-to-apples point
 
-Lynx results are not mixed with Trillium's (another cluster): their own scaling file, their own
-run names. Each pipeline: prepare (login node) -> one lynx_run.sh job per benchmark, in parallel.
+Lynx perf results are not mixed with Trillium's (another cluster): their own run names. The
+measurements of the sizer are shared (config/scaling/B200.yaml). Each pipeline: prepare (login node) -> one lynx_run.sh job per benchmark, in parallel.
 
     python slurm/lynx/make_run_pipelines.py [--milabench milabench] [--report analysis/b200_vs_mi355/report.tsv]
 """
@@ -101,7 +101,7 @@ def main():
     parser.add_argument("--milabench", default=os.path.join(HERE, "..", "..", "milabench"))
     parser.add_argument("--config", default="config/all.yaml")
     parser.add_argument("--report", default=os.path.join(HERE, "..", "..", "analysis", "b200_vs_mi355", "report.tsv"))
-    parser.add_argument("--scaling", default="config/scaling/B200-lynx.yaml")
+    parser.add_argument("--scaling", default="config/scaling/B200.yaml")
     parser.add_argument("--select", default=None, help="only these benchmarks (comma separated)")
     parser.add_argument("--fit-scaling", default=None,
                         help="lynx measurements LynxMI355bs is checked against (default: --scaling in the milabench "
@@ -166,7 +166,7 @@ def main():
     fit_scaling = args.fit_scaling or os.path.join(os.path.abspath(args.milabench), args.scaling)
     if not os.path.exists(fit_scaling):
         print(f"LynxMI355bs not written: no lynx measurements at {fit_scaling}")
-        print("  run LynxSizing, commit its merge as config/scaling/B200-lynx.yaml (or pass --fit-scaling), rerun this")
+        print("  run LynxSizing, merge it into config/scaling/B200.yaml (or pass --fit-scaling), rerun this")
         return
     with open(fit_scaling) as fp:
         scaling = yaml.safe_load(fp) or {}

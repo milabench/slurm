@@ -30,7 +30,7 @@ export CONFIG_PATH=${CONFIG_PATH-config/all.yaml}
 # the multirun to run (relative to the milabench checkout)
 export SIZING_CONFIG=${SIZING_CONFIG-config/sizing.yaml}
 # measurements to start from (relative to the milabench checkout), "" to start from nothing.
-# Default: nothing, lynx measurements are not mixed with Trillium's (config/scaling/B200.yaml)
+# Default: nothing (from scratch); config/scaling/B200.yaml starts from every B200 measurement
 export SIZING_SEED=${SIZING_SEED-}
 # 0: the benchmark needs no data
 export CHERRYBIN_CHECKOUT=${CHERRYBIN_CHECKOUT-1}

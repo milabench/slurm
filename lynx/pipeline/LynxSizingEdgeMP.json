@@ -25,7 +25,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "SIZING_CONFIG": "config/sizing_edge.yaml",
-              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "SIZING_SEED": "config/scaling/B200.yaml",
               "BENCH": "llm-full-mp-gpus"
             }
           },
@@ -36,7 +36,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "SIZING_CONFIG": "config/sizing_edge.yaml",
-              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "SIZING_SEED": "config/scaling/B200.yaml",
               "BENCH": "llm-lora-mp-gpus"
             }
           },
@@ -47,7 +47,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "SIZING_CONFIG": "config/sizing_edge.yaml",
-              "SIZING_SEED": "config/scaling/B200-lynx.yaml",
+              "SIZING_SEED": "config/scaling/B200.yaml",
               "BENCH": "rlhf-gpus"
             }
           }
@@ -58,7 +58,7 @@
         "script": "lynx_sizing_merge.sh",
         "profile": "lynx/login/login",
         "env": {
-          "SIZING_SEED": "config/scaling/B200-lynx.yaml"
+          "SIZING_SEED": "config/scaling/B200.yaml"
         }
       }
     ]

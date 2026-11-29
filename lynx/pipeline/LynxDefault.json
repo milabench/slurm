@@ -25,7 +25,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select bert-fp16"
             }
@@ -37,7 +37,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select bert-fp32"
             }
@@ -49,7 +49,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select bert-tf32"
             }
@@ -61,7 +61,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select bert-tf32-fp16"
             }
@@ -73,7 +73,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select bf16"
             }
@@ -85,7 +85,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select brax"
             }
@@ -97,7 +97,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select convnext_large-fp16"
             }
@@ -109,7 +109,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select convnext_large-fp32"
             }
@@ -121,7 +121,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select convnext_large-tf32"
             }
@@ -133,7 +133,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select convnext_large-tf32-fp16"
             }
@@ -145,7 +145,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select diffusion-gpus"
             }
@@ -157,7 +157,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select diffusion-single"
             }
@@ -169,7 +169,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select dimenet"
             }
@@ -181,7 +181,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select dinov2-giant-gpus"
             }
@@ -193,7 +193,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select dinov2-giant-single"
             }
@@ -205,7 +205,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select dqn"
             }
@@ -217,7 +217,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select fp16"
             }
@@ -229,7 +229,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select fp32"
             }
@@ -241,7 +241,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select fp8"
             }
@@ -253,7 +253,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select lightning"
             }
@@ -265,7 +265,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select lightning-gpus"
             }
@@ -277,7 +277,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llama"
             }
@@ -289,7 +289,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llava-single"
             }
@@ -301,7 +301,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-chat-completion"
             }
@@ -313,7 +313,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-full-mp-gpus"
             }
@@ -325,7 +325,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-lora-ddp-gpus"
             }
@@ -337,7 +337,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-lora-mp-gpus"
             }
@@ -349,7 +349,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-lora-single"
             }
@@ -361,7 +361,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select pna"
             }
@@ -373,7 +373,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select ppo"
             }
@@ -385,7 +385,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select recursiongfn"
             }
@@ -397,7 +397,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select reformer"
             }
@@ -409,7 +409,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select regnet_y_128gf"
             }
@@ -421,7 +421,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select resnet152-ddp-gpus"
             }
@@ -433,7 +433,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select resnet50"
             }
@@ -445,7 +445,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select resnet50-noio"
             }
@@ -457,7 +457,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select rlhf-gpus"
             }
@@ -469,7 +469,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select rlhf-single"
             }
@@ -481,7 +481,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select t5"
             }
@@ -493,7 +493,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select tf32"
             }
@@ -505,7 +505,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select torchatari"
@@ -518,7 +518,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select txt-to-image-single"
             }
@@ -530,7 +530,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select vjepa-gpus"
             }
@@ -542,7 +542,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select vjepa-single"
             }
@@ -554,7 +554,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select vllm-dense-physics-gpus"
             }
@@ -566,7 +566,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select vllm-moe-code-gpus"
             }
@@ -578,7 +578,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select whisper"
             }
@@ -590,7 +590,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "LYNX_SYSLIBS": "1",
               "MILABENCH_ARGS": "--select whisper-transcribe-single"
@@ -603,7 +603,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select diffusion-nodes"
             }
@@ -615,7 +615,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-full-mp-nodes"
             }
@@ -627,7 +627,7 @@
             "env": {
               "CONFIG_PATH": "config/all.yaml",
               "MILABENCH_EXECUTOR_TIMEOUT": "3600",
-              "SCALING_CONFIG": "config/scaling/B200-lynx.yaml",
+              "SCALING_CONFIG": "config/scaling/B200.yaml",
               "RUN_PREFIX": "lynx-default",
               "MILABENCH_ARGS": "--select llm-lora-ddp-nodes"
             }

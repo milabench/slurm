@@ -7,8 +7,8 @@
 # SIZING_SEED): the section of that benchmark is taken from its file, the benchmarks that were not
 # sized keep the section of the seed.
 #
-# Output (to commit as config/scaling/B200-lynx.yaml: lynx has its own measurements, not mixed with
-# Trillium's config/scaling/B200.yaml; lynx_run.sh reads that file):
+# Output (to merge into config/scaling/B200.yaml: one file per GPU model, every cluster's
+# measurements; lynx_run.sh reads it):
 #   $SCRATCH/milabench/sizing/$JR_PIPELINE_ID/scaling.yaml
 #   meta/scaling.yaml + meta/sizing_report.txt of this job
 #
