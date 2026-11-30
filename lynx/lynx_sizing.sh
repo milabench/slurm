@@ -20,7 +20,9 @@
 #
 # Set by the pipeline ("env" of the job):
 export BENCH=${BENCH:?BENCH, the benchmark to size, is not set}
-export MILABENCH_BRANCH=${MILABENCH_BRANCH-amd_mi355_clean}
+# job name in the dashboard ({BENCH}: the value the pipeline gives BENCH)
+export JR_JOB_LABEL="sizing {BENCH}"
+export MILABENCH_BRANCH=${MILABENCH_BRANCH-main}
 export PYTHON_VERSION=3.12
 export MILABENCH_GPU_ARCH=cuda
 export CUDA_VERSION="132"

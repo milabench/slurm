@@ -14,7 +14,7 @@
 # KEEP IN SYNC with lynx_prepare.sh
 #
 # The settings below can be set by the pipeline ("env" of the job, see lynx/pipeline/LynxSmoke.json).
-export MILABENCH_BRANCH=${MILABENCH_BRANCH-amd_mi355_clean}
+export MILABENCH_BRANCH=${MILABENCH_BRANCH-main}
 export PYTHON_VERSION=3.12
 export MILABENCH_GPU_ARCH=cuda
 export MILABENCH_REPO=https://github.com/milabench/milabench.git
@@ -32,6 +32,9 @@ export MILABENCH_RUN_ARGS=${MILABENCH_RUN_ARGS-""}
 export CHERRYBIN_CHECKOUT=${CHERRYBIN_CHECKOUT-1}
 # run name: <RUN_PREFIX>.<slurm job id>
 export RUN_PREFIX=${RUN_PREFIX-lynx}
+# job name in the dashboard ({NAME}: the value the pipeline gives NAME), e.g.
+# "lynx-atari-fast-envs256 --select torchatari"
+export JR_JOB_LABEL="{RUN_PREFIX} {MILABENCH_ARGS}"
 # measurements the auto batch sizer uses (relative to the milabench checkout): config/scaling/B200.yaml,
 # the measurements of every B200 cluster (memory per batch size does not depend on the cluster; the
 # perf results stay split per cluster, by run name). "" = milabench's default, config/scaling/<GPU>.yaml

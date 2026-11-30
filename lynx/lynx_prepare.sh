@@ -32,7 +32,9 @@
 #
 # The settings below can be set by the pipeline ("env" of the job, see lynx/pipeline/LynxSmoke.json):
 # the same script installs the full suite or the smoke tests.
-export MILABENCH_BRANCH=${MILABENCH_BRANCH-amd_mi355_clean}
+export MILABENCH_BRANCH=${MILABENCH_BRANCH-main}
+# job name in the dashboard
+export JR_JOB_LABEL="prepare"
 export PYTHON_VERSION=3.12
 export MILABENCH_GPU_ARCH=cuda
 export MILABENCH_REPO=https://github.com/milabench/milabench.git
