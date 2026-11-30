@@ -82,8 +82,6 @@ mkdir -p $JOB_CACHE
 export PYTHONUNBUFFERED=1
 exec > >(tee -a $JOB_CACHE/job.stdout) 2> >(tee -a $JOB_CACHE/job.stderr >&2)
 export XDG_CACHE_HOME="$JOB_CACHE/cache"
-export TRITON_CACHE_DIR="$JOB_CACHE/triton"
-export TORCHINDUCTOR_CACHE_DIR="$JOB_CACHE/inductor"
 export MILABENCH_SIZER_SAVE="$JOB_CACHE/scaling.yaml"
 if [ -n "$SCALING_CONFIG" ]; then
     if [ -n "$MILABENCH_SIZER_AUTO" ] && [ -z "$MILABENCH_SIZER_BATCH_SIZE" ] && [ ! -f "$MILABENCH_SOURCE/$SCALING_CONFIG" ]; then
@@ -106,6 +104,13 @@ fi
 export TMPDIR="$LOCAL_ROOT/tmp"
 mkdir -p $TMPDIR
 df -h $LOCAL_ROOT /dev/shm || true
+# Compiled kernels (Triton, torch inductor) on the node's local disk, not on scratch: the 8 vLLM
+# tensor parallel workers compile at the same time, and on Lustre one of them could not load a
+# kernel another had just written ("Failed to run autotuning code block: CUDA driver error: file
+# not found", a random worker; vllm-moe LynxMain_978e4566 and LynxMainVllmMoe_5b6b9c08,
+# vllm-dense LynxSizing 11-27). The server was killed and the benchmark failed.
+export TRITON_CACHE_DIR="$LOCAL_ROOT/triton"
+export TORCHINDUCTOR_CACHE_DIR="$LOCAL_ROOT/inductor"
 
 # No internet: fail fast instead of hanging on a download
 export HF_HUB_OFFLINE=1

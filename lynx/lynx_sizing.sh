@@ -90,8 +90,6 @@ mkdir -p $JOB_CACHE
 export PYTHONUNBUFFERED=1
 exec > >(tee -a $JOB_CACHE/job.stdout) 2> >(tee -a $JOB_CACHE/job.stderr >&2)
 export XDG_CACHE_HOME="$JOB_CACHE/cache"
-export TRITON_CACHE_DIR="$JOB_CACHE/triton"
-export TORCHINDUCTOR_CACHE_DIR="$JOB_CACHE/inductor"
 
 # Every pass reads and writes the measurements of this benchmark.
 # The passes of sizing.yaml set sizer.save / sizer.config to a relative scaling_profile.yaml, which
@@ -118,6 +116,10 @@ else
     LOCAL_ROOT="/tmp/$USER/$SLURM_JOB_ID"
 fi
 export TMPDIR="$LOCAL_ROOT/tmp"
+# Compiled kernels on the node's local disk, not on scratch (see lynx_run.sh): on Lustre a vLLM
+# worker could not load a kernel another one had just written ("CUDA driver error: file not found")
+export TRITON_CACHE_DIR="$LOCAL_ROOT/triton"
+export TORCHINDUCTOR_CACHE_DIR="$LOCAL_ROOT/inductor"
 mkdir -p $TMPDIR
 
 # No internet: fail fast instead of hanging on a download
