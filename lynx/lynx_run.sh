@@ -25,6 +25,9 @@ export CONFIG_PATH=${CONFIG_PATH-config/all.yaml}
 # extra milabench arguments, e.g. --select <bench>,<bench> for a subset
 # (only a subset of the prepared suite: the prepare step's MILABENCH_ARGS is part of the env key)
 export MILABENCH_ARGS=${MILABENCH_ARGS-""}
+# extra arguments of `milabench run` only (not of the data checkout), e.g. config overrides:
+#   --override torchatari.argv.--num-envs=64
+export MILABENCH_RUN_ARGS=${MILABENCH_RUN_ARGS-""}
 # 0: the benches need no data (smoke tests), nothing is checked out of the cherrybin archive
 export CHERRYBIN_CHECKOUT=${CHERRYBIN_CHECKOUT-1}
 # run name: <RUN_PREFIX>.<slurm job id>
@@ -178,7 +181,7 @@ fi
 
 RUN_NAME="$RUN_PREFIX.$SLURM_JOB_ID"
 RC=0
-milabench run --config $MILABENCH_CONFIG --system $JOB_CACHE/system.yaml --run-name $RUN_NAME $MILABENCH_ARGS || RC=$?
+milabench run --config $MILABENCH_CONFIG --system $JOB_CACHE/system.yaml --run-name $RUN_NAME $MILABENCH_ARGS $MILABENCH_RUN_ARGS || RC=$?
 
 # Copy the results of every node of the job, not only the main one.
 # Identical files are skipped (--checksum), a different version is not lost
